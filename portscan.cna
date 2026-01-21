@@ -5,7 +5,14 @@ alias portscan_alt {
 	$handle = openf(script_resource("bin/portscanner.bof.o"));
 	$data   = readb($handle, -1);
 	closef($handle);
-
+    if ($2 eq "") {
+        berror($1, "Please add a target. Example: portscan 127.0.0.1 80");
+        return;
+    }
+    if ($3 eq "") {
+        berror($1, "Please add a port. Example: portscan 127.0.0.1 80");
+        return;
+    }
 	# pack our arguments
 	$args   = bof_pack($1, "zz", $2, $3);
 
@@ -23,9 +30,12 @@ alias pingscan {
 	$handle = openf(script_resource("bin/pingscanner.bof.o"));
 	$data   = readb($handle, -1);
 	closef($handle);
-
+    if ($2 eq "") {
+        berror($1, "Please add a target. Example: pingscan 127.0.0.1");
+        return;
+    }
 	# pack our arguments
-	$args   = bof_pack($1, "z", $2, $3);
+	$args   = bof_pack($1, "z", $2);
 
 	# announce what we're doing
 	btask($1, "Running pingscan BOF");
